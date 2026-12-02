@@ -1,3 +1,6 @@
+
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
 const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
@@ -17,13 +20,12 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                     Task Title
                 </label>
 
-                <input
+                <Input
                     name="title"
                     placeholder="Enter task title"
                     value={formData.title}
                     onChange={handleChange}
                     required
-                    className="mt-1 w-full rounded-md border bg-background p-2"
                 />
             </div>
 
@@ -32,12 +34,11 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                     Description
                 </label>
 
-                <textarea
+                <Textarea
                     name="description"
                     placeholder="Enter description"
                     value={formData.description}
                     onChange={handleChange}
-                    className="mt-1 w-full rounded-md border bg-background p-2"
                 />
             </div>
 

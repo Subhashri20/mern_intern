@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 const TaskList =({ tasks, onEdit, onDelete })=> {
 
@@ -13,8 +14,8 @@ const TaskList =({ tasks, onEdit, onDelete })=> {
 
             {tasks.map((task) => (
 
-                <article key={task._id} className="rounded-lg border bg-white shadow-sm">
-                    <div className="p-4">
+                <Card key={task._id}>
+                    <CardContent className="p-4">
 
                         <div className="flex justify-between items-start gap-4">
 
@@ -62,8 +63,8 @@ const TaskList =({ tasks, onEdit, onDelete })=> {
 
                         </div>
 
-                    </div>
-                </article>
+                    </CardContent>
+                </Card>
 
             ))}
 

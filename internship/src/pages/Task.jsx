@@ -1,6 +1,7 @@
 import TaskForm from "@/components/TaskForm"
 import TaskList from "@/components/TaskList"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import API from "@/services/api"
 import { useEffect, useState } from "react"
 
@@ -16,7 +17,7 @@ const Task = () => {
     const [editId,setEditId]=useState(null)
     const fetchTasks=async()=>{
         try {
-            const response = await API.get('/task')
+            const response = await API.get('/tasks/getTask')
             setTasks(response.data.data)
         } catch (error) {
             console.log("Error fetching tasks",error);
@@ -31,10 +32,11 @@ const Task = () => {
         e.preventDefault()
         try {
             if(editing){
-                await API.put(`/task/${editId}`,formData)
+                await API.put(`tasks/update/${editId}`,formData)
+                alert('Task updated successfully')
             }
             else{
-                await API.post('/task/create',formData)
+                await API.post('/tasks/create',formData)
                 alert('Task created successfully')
             }
         } catch (error) {
@@ -66,9 +68,8 @@ const Task = () => {
     }
     const handleDelete=async(id)=>{
         try {
-            await API.delete(`/task/${id}`)
+            await API.delete(`tasks/delete/${id}`)
             alert('Task deleted successfully')
-            await fetchTasks()
         } catch (error) {
             console.log('Error deleting Task', error)
         }
@@ -77,17 +78,17 @@ const Task = () => {
     <div className="bg-gray-100 p-6">
         <h1 className="text-3xl font-bold">Task management</h1>
         <p className="text-gray-200 mt-2">Manage daily Task</p>
-        <section className="rounded-lg border bg-white shadow-sm">
-            <header className="border-b p-4">
-                <h2 className="text-xl font-semibold">
+        <Card>
+            <CardHeader>
+                <CardTitle>
                     {editing ? "Edit Task" :"Create Task"}
-                </h2>
-            </header>
-            <div className="p-4">
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
                 <TaskForm formData={formData} setFormData={setFormData} onSubmit={handleSubmit} editing={editing}/>
                 {editing && <Button>cancel Editing</Button>}
-            </div>
-        </section>
+            </CardContent>
+        </Card>
         <div className="text-xl font-bold">
             <h2>All Task:{tasks.length}</h2>
             <TaskList tasks={tasks} onEdit={handleEdit} onDelete={handleDelete}/>

@@ -1,70 +1,43 @@
+const express = require('express')
+const connectDB = require('./config/db')
+const helmet = require('helmet')
+const cors = require('cors')
+const cookieParser = require('cookie-parser')
+const errorHandler = require('./middleware/errorMiddleware')
 
-const dns = require('dns');
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+require('dotenv').config()
 
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const path = require('path');
+const app = express()
 
-const app = express();
+connectDB()
 
-require('dotenv').config();
+// CORS configuration
+app.use(
+  cors({
+    origin: 'http://localhost:5173', // Change according to frontend port
+    credentials: true,
+  }),
+)
 
-// Import middleware
-const errorHandler = require('./middleware/errorMiddleware');
+app.use(helmet())
 
-// Import database
-const connectDB = require('./Config/db');
+app.use(express.json())
 
-// Import routes
-const taskRoutes = require('./Routes/TaskRoutes');
-const uploadRoutes = require('./routes/uploadRoutes');
+// Read cookies from incoming requests
+app.use(cookieParser())
 
-// Middleware
-app.use(cors({
-    origin: 'http://localhost:5174',
-    credentials: true
-}));
-
-app.use(helmet());
-app.use(express.json());
-
-// Make uploaded images accessible through browser URLs
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-
-// Print response headers
-app.use((req, res, next) => {
-    res.on('finish', () => {
-        console.log(res.getHeaders());
-    });
-    next();
-});
-
-// Database connection
-connectDB();
-
-// Task routes
-app.use('/task', taskRoutes);
-
-// Upload routes
-app.use('/api', uploadRoutes);
-
-// Home routes
-app.get('/', (req, res) => {
-    res.send('Get API working');
-});
+// Routes
+app.use('/auth', require('./routes/authRoutes'))
+app.use('/tasks', require('./routes/taskRoutes'))
+app.use('/api', require('./routes/uploadRoutes'))
 
 app.get('/api', (req, res) => {
-    res.send('Get API working');
-});
+  res.send('Get api working')
+})
 
-// Global error handler
-app.use(errorHandler);
+// Error handler should be last
+app.use(errorHandler)
 
-// Start server
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+app.listen(3000, () => {
+  console.log('Server running on port 3000')
+})
