@@ -10,10 +10,10 @@ import ProductDetails from "./pages/ProductDetails"
 import Task from "./pages/Task"
 import Login from "./components/Login"
 import Register from "./components/Register"
+import AIChat from "./pages/AIChat"
 const App = () => {
-  let name="test"
   return (
-    <>
+    <div className="app-shell">
       <Navbar/>
       <Routes>
           <Route path="/" Component={Home}/> 
@@ -22,16 +22,12 @@ const App = () => {
           <Route path="/contact" Component={Contact}/>
           <Route path="/task" Component={Task}/>
           <Route path="/login" Component={Login}/>
+          <Route path="/ai" Component={AIChat}/>
           <Route path="/register" Component={Register}/>
           <Route path="/products" Component={Products}/>
           <Route path="/productDetails/:id" Component={ProductDetails}/>
       </Routes>
-
-      {/* <div className="pl-96 text-cyan-300 bg-blue-700 ">App</div> */}
-      
-     
-     
-    </>
+    </div>
   )
 }
 export default App

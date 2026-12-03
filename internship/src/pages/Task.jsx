@@ -24,8 +24,22 @@ const Task = () => {
             
         }
     }
-    useEffect(()=>{
-        fetchTasks()
+    useEffect(() => {
+        let isCurrent = true
+        const loadTasks = async () => {
+            try {
+                const response = await API.get('/tasks/getTask')
+                if (isCurrent) {
+                    setTasks(response.data.data)
+                }
+            } catch (error) {
+                console.log("Error fetching tasks", error)
+            }
+        }
+        loadTasks()
+        return () => {
+            isCurrent = false
+        }
     },[])
     //creating and updating 
     const handleSubmit=async(e)=>{
@@ -75,25 +89,29 @@ const Task = () => {
         }
     }
   return (
-    <div className="bg-gray-100 p-6">
-        <h1 className="text-3xl font-bold">Task management</h1>
-        <p className="text-gray-200 mt-2">Manage daily Task</p>
-        <Card>
+    <main className="task-page">
+      <div className="task-container">
+        <header className="task-heading">
+          <h1>Task management</h1>
+          <p>Manage daily tasks</p>
+        </header>
+        <Card className="task-form-card">
             <CardHeader>
-                <CardTitle>
+                <CardTitle className="task-card-title">
                     {editing ? "Edit Task" :"Create Task"}
                 </CardTitle>
             </CardHeader>
             <CardContent>
                 <TaskForm formData={formData} setFormData={setFormData} onSubmit={handleSubmit} editing={editing}/>
-                {editing && <Button>cancel Editing</Button>}
+                {editing && <Button type="button" variant="outline" className="mt-3 w-full" onClick={resetForm}>Cancel editing</Button>}
             </CardContent>
         </Card>
-        <div className="text-xl font-bold">
-            <h2>All Task:{tasks.length}</h2>
+        <section className="task-results">
+            <h2>All Tasks: {tasks.length}</h2>
             <TaskList tasks={tasks} onEdit={handleEdit} onDelete={handleDelete}/>
-        </div>
-    </div>
+        </section>
+      </div>
+    </main>
   )
 }
 export default Task

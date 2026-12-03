@@ -1,18 +1,21 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 
 const Navbar = () => {
   return (
-    <nav>
-        <div>
-            <Link to="/">Home</Link>
-            <Link to="/">About</Link>
-            <Link to="/">Service</Link>
-            <Link to="/task">Task</Link>
-            <Link to="/">Contact</Link>
-        </div>
+    <nav className="site-nav">
+      <div className="site-nav-links">
+        <Link to="/">Home</Link>
+        <Link to="/task">Task</Link>
+        <Link to="/about">About</Link>
+        <Link to="/ai">AI Chat</Link>
+        <Link to="/service">Service</Link>
+        <Link to="/contact">Contact</Link>
+        <Link to="/products">Products</Link>
+        <Link to="/productDetails/1">Product Details</Link>
+        <Link to="/login">Log in</Link>
+        <Link to="/register">Register</Link>
+      </div>
     </nav>
-    
   )
 }
 

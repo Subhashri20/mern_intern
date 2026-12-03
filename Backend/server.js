@@ -2,7 +2,6 @@ const express = require('express')
 const connectDB = require('./config/db')
 const helmet = require('helmet')
 const cors = require('cors')
-const cookieParser = require('cookie-parser')
 const errorHandler = require('./middleware/errorMiddleware')
 
 require('dotenv').config()
@@ -23,13 +22,35 @@ app.use(helmet())
 
 app.use(express.json())
 
-// Read cookies from incoming requests
-app.use(cookieParser())
+// Read cookies from incoming requests without an external parser dependency.
+app.use((req, res, next) => {
+  req.cookies = Object.create(null)
+  const cookieHeader = req.headers.cookie
+
+  if (cookieHeader) {
+    for (const cookie of cookieHeader.split(';')) {
+      const separatorIndex = cookie.indexOf('=')
+      if (separatorIndex < 1) continue
+
+      const name = cookie.slice(0, separatorIndex).trim()
+      const value = cookie.slice(separatorIndex + 1).trim()
+
+      try {
+        req.cookies[name] = decodeURIComponent(value)
+      } catch (error) {
+        return next(error)
+      }
+    }
+  }
+
+  next()
+})
 
 // Routes
 app.use('/auth', require('./routes/authRoutes'))
 app.use('/tasks', require('./routes/taskRoutes'))
 app.use('/api', require('./routes/uploadRoutes'))
+app.use('/ai', require('./routes/aiRoutes'))
 
 app.get('/api', (req, res) => {
   res.send('Get api working')

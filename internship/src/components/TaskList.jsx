@@ -14,20 +14,22 @@ const TaskList =({ tasks, onEdit, onDelete })=> {
 
             {tasks.map((task) => (
 
-                <Card key={task._id}>
-                    <CardContent className="p-4">
+                <Card key={task._id} className="task-item-card">
+                    <CardContent className="p-5">
 
                         <div className="flex justify-between items-start gap-4">
 
-                            <div className="space-y-2">
+                            <div className="min-w-0 space-y-2">
 
-                                <h3 className="text-lg font-semibold">
+                                <h3 className="break-words text-lg font-semibold">
                                     {task.title}
                                 </h3>
 
-                                <p className="text-sm text-gray-500">
-                                    {task.description}
-                                </p>
+                                {task.description && (
+                                    <p className="break-words text-sm text-gray-500">
+                                        {task.description}
+                                    </p>
+                                )}
 
                                 <div className="flex gap-2 text-sm">
                                     <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded">

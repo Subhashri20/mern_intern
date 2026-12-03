@@ -16,7 +16,7 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
         <form onSubmit={onSubmit} className="space-y-4">
 
             <div>
-                <label className="text-sm font-medium">
+                <label className="mb-2 block text-center text-sm font-medium">
                     Task Title
                 </label>
 
@@ -25,12 +25,13 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                     placeholder="Enter task title"
                     value={formData.title}
                     onChange={handleChange}
+                    className="task-field"
                     required
                 />
             </div>
 
             <div>
-                <label className="text-sm font-medium">
+                <label className="mb-2 block text-center text-sm font-medium">
                     Description
                 </label>
 
@@ -39,11 +40,12 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                     placeholder="Enter description"
                     value={formData.description}
                     onChange={handleChange}
+                    className="task-field min-h-20"
                 />
             </div>
 
             <div>
-                <label className="text-sm font-medium">
+                <label className="mb-2 block text-center text-sm font-medium">
                     Priority
                 </label>
 
@@ -51,7 +53,7 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                     name="priority"
                     value={formData.priority}
                     onChange={handleChange}
-                    className="w-full rounded-md border p-2 bg-background"
+                    className="task-select"
                 >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -60,7 +62,7 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
             </div>
 
             <div>
-                <label className="text-sm font-medium">
+                <label className="mb-2 block text-center text-sm font-medium">
                     Status
                 </label>
 
@@ -68,7 +70,7 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                     name="status"
                     value={formData.status}
                     onChange={handleChange}
-                    className="w-full rounded-md border p-2 bg-background"
+                    className="task-select"
                 >
                     <option value="pending">Pending</option>
                     <option value="in-progress">In Progress</option>
