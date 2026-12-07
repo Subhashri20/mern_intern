@@ -14,43 +14,44 @@ require('dotenv').config();
 const app = express();
 const server = http.createServer(app);
 
-connectDB();
+// Database connection
+if (process.env.NODE_ENV !== 'test') {
+    connectDB();
+}
 
+// Socket.IO
 const io = new Server(server, {
-  cors: {
-    origin: [
-      'http://localhost:5173',
-      'http://localhost:5174'
-    ],
-    credentials: true
-  }
+    cors: {
+        origin: [
+            'http://localhost:5173',
+            'http://localhost:5174'
+        ],
+        credentials: true
+    }
 });
 
 initializeChatSocket(io);
 
-// Socket connection
 io.on('connection', (socket) => {
-  console.log('A user connected');
-  console.log('Socket ID:', socket.id);
+    console.log('A user connected');
+    console.log('Socket ID:', socket.id);
 
-  // Send button click
-  socket.on('send_welcome', () => {
-    console.log('Welcome');
-  });
+    socket.on('send_welcome', () => {
+        console.log('Welcome');
+    });
 
-  // Disconnect event
-  socket.on('disconnect', () => {
-    console.log('A user disconnected');
-  });
+    socket.on('disconnect', () => {
+        console.log('A user disconnected');
+    });
 });
 
-// Express CORS
+// Express middleware
 app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'http://localhost:5174'
-  ],
-  credentials: true
+    origin: [
+        'http://localhost:5173',
+        'http://localhost:5174'
+    ],
+    credentials: true
 }));
 
 app.use(helmet());
@@ -64,17 +65,21 @@ app.use('/api', require('./routes/uploadRoutes'));
 app.use('/ai', require('./routes/aiRoutes'));
 
 app.get('/', (req, res) => {
-  res.send('Get API working');
+    res.send('Get API working');
 });
 
 app.get('/api', (req, res) => {
-  res.send('Get API working');
+    res.send('Get API working');
 });
 
 // Error handler
 app.use(errorHandler);
 
-// Start server
-server.listen(3000, () => {
-  console.log('Server running on port 3000');
-});
+// Start server only when running directly
+if (require.main === module) {
+    server.listen(3000, () => {
+        console.log('Server running on port 3000');
+    });
+}
+
+module.exports = app;
