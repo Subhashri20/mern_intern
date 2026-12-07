@@ -1,64 +1,80 @@
-const express = require('express')
-const connectDB = require('./config/db')
-const helmet = require('helmet')
-const cors = require('cors')
-const errorHandler = require('./middleware/errorMiddleware')
 
-require('dotenv').config()
+const express = require('express');
+const connectDB = require('./config/db');
+const helmet = require('helmet');
+const cors = require('cors');
+const cookieParser = require('cookie-parser');
+const errorHandler = require('./middleware/errorMiddleware');
+const http = require('http');
+const { Server } = require('socket.io');
+const initializeChatSocket = require('./sockets/chatSocket');
 
-const app = express()
+require('dotenv').config();
 
-connectDB()
+const app = express();
+const server = http.createServer(app);
 
-// CORS configuration
-app.use(
-  cors({
-    origin: 'http://localhost:5173', // Change according to frontend port
-    credentials: true,
-  }),
-)
+connectDB();
 
-app.use(helmet())
-
-app.use(express.json())
-
-// Read cookies from incoming requests without an external parser dependency.
-app.use((req, res, next) => {
-  req.cookies = Object.create(null)
-  const cookieHeader = req.headers.cookie
-
-  if (cookieHeader) {
-    for (const cookie of cookieHeader.split(';')) {
-      const separatorIndex = cookie.indexOf('=')
-      if (separatorIndex < 1) continue
-
-      const name = cookie.slice(0, separatorIndex).trim()
-      const value = cookie.slice(separatorIndex + 1).trim()
-
-      try {
-        req.cookies[name] = decodeURIComponent(value)
-      } catch (error) {
-        return next(error)
-      }
-    }
+const io = new Server(server, {
+  cors: {
+    origin: [
+      'http://localhost:5173',
+      'http://localhost:5174'
+    ],
+    credentials: true
   }
+});
 
-  next()
-})
+initializeChatSocket(io);
+
+// Socket connection
+io.on('connection', (socket) => {
+  console.log('A user connected');
+  console.log('Socket ID:', socket.id);
+
+  // Send button click
+  socket.on('send_welcome', () => {
+    console.log('Welcome');
+  });
+
+  // Disconnect event
+  socket.on('disconnect', () => {
+    console.log('A user disconnected');
+  });
+});
+
+// Express CORS
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'http://localhost:5174'
+  ],
+  credentials: true
+}));
+
+app.use(helmet());
+app.use(cookieParser());
+app.use(express.json());
 
 // Routes
-app.use('/auth', require('./routes/authRoutes'))
-app.use('/tasks', require('./routes/taskRoutes'))
-app.use('/api', require('./routes/uploadRoutes'))
-app.use('/ai', require('./routes/aiRoutes'))
+app.use('/auth', require('./routes/authRoutes'));
+app.use('/tasks', require('./routes/taskRoutes'));
+app.use('/api', require('./routes/uploadRoutes'));
+app.use('/ai', require('./routes/aiRoutes'));
+
+app.get('/', (req, res) => {
+  res.send('Get API working');
+});
 
 app.get('/api', (req, res) => {
-  res.send('Get api working')
-})
+  res.send('Get API working');
+});
 
-// Error handler should be last
-app.use(errorHandler)
+// Error handler
+app.use(errorHandler);
 
-app.listen(3000, () => {
-  console.log('Server running on port 3000')
-})
+// Start server
+server.listen(3000, () => {
+  console.log('Server running on port 3000');
+});
