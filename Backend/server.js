@@ -48,8 +48,8 @@ io.on('connection', (socket) => {
 // Express middleware
 app.use(cors({
     origin: [
-        'http://localhost:5173',
-        'http://localhost:5174'
+        'https://mern-intern-kappa.vercel.app/'
+      
     ],
     credentials: true
 }));
