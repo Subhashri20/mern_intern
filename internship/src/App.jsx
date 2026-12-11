@@ -13,6 +13,7 @@ import Login from "./components/Login";
 import Register from "./components/Register";
 import Chat from "./components/Chat";
 import AIChat from "./pages/AIChat";
+import PdfChat from "./pages/PdfChat";
 import SocketDemo from "./services/socketDemo";
 
 const App = () => {
@@ -32,6 +33,7 @@ const App = () => {
 
         <Route path="/login" element={<Login />} />
         <Route path="/ai" element={<AIChat />} />
+        <Route path="/pdf-chat" element={<PdfChat />} />
         <Route path="/register" element={<Register />} />
         <Route path="/products" element={<Products />} />
         <Route path="/productDetails/:id" element={<ProductDetails />} />
